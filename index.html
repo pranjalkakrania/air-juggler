@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Air Juggler</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@700&family=Fredoka+One&family=Noto+Serif+JP:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-ocean">
+
+  <!-- Animated Background -->
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="container">
+
+    <h1 id="gameTitle">Air Juggler</h1>
+
+    <p class="instructions">
+      Move your hands in front of the camera to keep the balls in the air.
+    </p>
+
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+
+      <button class="theme-btn active" data-theme="ocean">
+        🌊 Ocean
+      </button>
+
+      <button class="theme-btn" data-theme="fire">
+        🔥 Fire
+      </button>
+
+      <button class="theme-btn" data-theme="sakura">
+        🌸 Sakura
+      </button>
+
+      <button class="theme-btn" data-theme="cyberpunk">
+        ⚡ Cyberpunk
+      </button>
+
+    </div>
+
+    <!-- Difficulty -->
+    <div class="difficulty-selector">
+
+      <span class="difficulty-label">
+        Difficulty
+      </span>
+
+      <button
+        class="difficulty-btn active"
+        data-difficulty="easy"
+      >
+        Easy
+      </button>
+
+      <button
+        class="difficulty-btn"
+        data-difficulty="medium"
+      >
+        Medium
+      </button>
+
+      <button
+        class="difficulty-btn"
+        data-difficulty="hard"
+      >
+        Hard
+      </button>
+
+    </div>
+
+    <div class="canvas-wrapper">
+
+      <video
+        id="webcam"
+        autoplay
+        playsinline
+      ></video>
+
+      <canvas
+        id="gameCanvas"
+        width="640"
+        height="480"
+      ></canvas>
+
+      <!-- Overlay -->
+      <div id="overlay" class="overlay">
+
+        <div id="overlayMessage">
+
+          <div class="overlay-icon">
+            🎮
+          </div>
+
+          <div class="overlay-title">
+            Ready to Play?
+          </div>
+
+          <div class="overlay-sub">
+            Control the game using your hands
+          </div>
+
+        </div>
+
+        <button id="startButton">
+          Start Game
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Score Row -->
+    <div class="stats-row">
+
+      <div id="scoreDisplay">
+
+        <span class="score-label">
+          TIME
+        </span>
+
+        <span id="score">
+          0
+        </span>
+
+        <span class="score-label">
+          s
+        </span>
+
+      </div>
+
+      <div id="difficultyDisplay">
+        EASY
+      </div>
+
+      <div id="highScoreDisplay">
+
+        <span class="score-label">
+          BEST
+        </span>
+
+        <span id="highScore">
+          0
+        </span>
+
+        <span class="score-label">
+          s
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Loading Screen -->
+
+  <div
+    id="loadingOverlay"
+    class="loading-overlay hidden"
+  >
+
+    <div class="loading-content">
+
+      <div class="loader"></div>
+
+      <h2>
+        Loading AI Model
+      </h2>
+
+      <p id="loadingStatus">
+        Initializing hand tracking...
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- TensorFlow -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection"></script>
+
+  <!-- Game Files -->
+
+  <script src="handTracking.js"></script>
+
+  <script src="game.js"></script>
+
+  <!-- Theme Switching -->
+
+  <script>
+
+    const themeBtns =
+      document.querySelectorAll(".theme-btn");
+
+    themeBtns.forEach(btn => {
+
+      btn.addEventListener("click", () => {
+
+        document.body.className =
+          "theme-" + btn.dataset.theme;
+
+        themeBtns.forEach(b =>
+          b.classList.remove("active")
+        );
+
+        btn.classList.add("active");
+
+        if (window.initBgCanvas) {
+          window.initBgCanvas();
+        }
+
+      });
+
+    });
+
+    /* Difficulty */
+
+    const difficultyBtns =
+      document.querySelectorAll(
+        ".difficulty-btn"
+      );
+
+    let selectedDifficulty = "easy";
+
+    difficultyBtns.forEach(btn => {
+
+      btn.addEventListener("click", () => {
+
+        difficultyBtns.forEach(b =>
+          b.classList.remove("active")
+        );
+
+        btn.classList.add("active");
+
+        selectedDifficulty =
+          btn.dataset.difficulty;
+
+        document.getElementById(
+          "difficultyDisplay"
+        ).textContent =
+          selectedDifficulty.toUpperCase();
+
+      });
+
+    });
+
+    window.selectedDifficulty = "easy";
+
+difficultyBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    window.selectedDifficulty =
+      btn.dataset.difficulty;
+  });
+});
+
+  </script>
+
+</body>
+</html>
