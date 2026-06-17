@@ -6,7 +6,7 @@ Built using **TensorFlow.js** and **MediaPipe Hands** to detect 21 landmarks on 
 
 ## Live Demo
 
-Play it here: _link to be added once deployed_
+Play it here: [_Air Juggler_](https://pranjalkakrania.github.io/air-juggler/)
 
 ## How to Play
 
