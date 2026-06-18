@@ -76,7 +76,7 @@ air-juggler/
 
 ## Credits
 
-This project began as a guided build from a [Codedex tutorial](https://www.codedex.io/projects/make-a-webcam-controlled-game-with-tensorflowjs) on using TensorFlow.js for hand tracking. It was then extended with a full theming system, difficulty levels, progressive ball speed and spawning, high score persistence, and additional visual polish.
+This project began as a guided build from a Codedex tutorial on using TensorFlow.js for hand tracking. It was then extended with a full theming system, difficulty levels, progressive ball speed and spawning, high score persistence, and additional visual polish.
 
 ## License
 
